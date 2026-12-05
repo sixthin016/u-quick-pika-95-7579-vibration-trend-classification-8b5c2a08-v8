@@ -6,14 +6,14 @@ def Z(t,v):
  if m<15 or a[-1]<14+a[0]:return"insufficient_data",None
  k=max(range(6,m),key=lambda j:abs(sum(b[:j])*m-sum(b)*j))
  q=M(b[:k])
- jj=k-1
- while jj and b[jj]>q+.04:jj-=1
+ j=k-1
+ while j and b[j]>q+.04:j-=1
  if max(b)>q+.25 and b[-1]<q+.1:
-  e=jj+1
+  e=j+1
   while e<m-1 and b[e+1]>q+.1:e+=1
-  if e-jj>3:return"spike_recovery",a[jj+1]
+  if e-j>3:return"spike_recovery",a[j+1]
  if b[-1]>q+.06:
-  return("sustained_rise"if b[-1]>M(b[k:8+k])+.08 else"step_stable"),a[jj]
+  return("sustained_rise"if b[-1]>M(b[k:8+k])+.08 else"step_stable"),a[j]
  return"no_change",None
 G=os.getenv
 i=G("MAKEFUN_INPUT_DIR","/input")
