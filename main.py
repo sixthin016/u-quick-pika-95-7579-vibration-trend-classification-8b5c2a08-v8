@@ -15,7 +15,9 @@ def Z(t,v):
  if b[-1]>q+.06:
   return("sustained_rise"if b[-1]>M(b[k:8+k])+.08 else"step_stable"),a[jj]
  return"no_change",None
-G=os.getenv;i=G("MAKEFUN_INPUT_DIR","/input");o=G("MAKEFUN_OUTPUT_DIR","/output")
+G=os.getenv
+i=G("MAKEFUN_INPUT_DIR","/input")
+o=G("MAKEFUN_OUTPUT_DIR","/output")
 for f in os.listdir(i):
  a,b=Z(*json.load(open(i+"/"+f)).values())
  json.dump({"label":a,"onset_time":b},open(o+"/"+f[:-2]+"out","w"))
